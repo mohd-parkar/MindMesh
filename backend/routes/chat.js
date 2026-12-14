@@ -80,7 +80,7 @@ router.post("/chat", async(req,res)=>{
 
     // validation
     if(!threadId || !message){
-        return res.status(400).json({message : "not found"});
+    return res.status(400).json({message : "not found"});
     };
 
     try{
