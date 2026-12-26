@@ -3,6 +3,7 @@ import { useContext, useEffect } from "react";
 import { MyContext } from "./MyContext";
 import { v1 as uuidv1 } from "uuid";
 import logo from "./assets/ai-brain.png";
+import { API_BASE_URL } from "./config";
 
 function Sidebar({ isOpen, onClose }) {
     const {
@@ -18,7 +19,7 @@ function Sidebar({ isOpen, onClose }) {
 
     const getAllThreads = async () => {
         try {
-            const response = await fetch("https://mindmesh-backend-5z3m.onrender.com/api/v1/thread");
+            const response = await fetch(`${API_BASE_URL}/thread`);
             const res = await response.json();
 
             const filteredData = res.map((thread) => ({
@@ -50,7 +51,7 @@ function Sidebar({ isOpen, onClose }) {
             setCurrThreadId(newThreadId);
 
             const response = await fetch(
-                `https://mindmesh-backend-5z3m.onrender.com/api/v1/thread/${newThreadId}`
+                `${API_BASE_URL}/thread/${newThreadId}`
             );
 
             const res = await response.json();
@@ -66,7 +67,7 @@ function Sidebar({ isOpen, onClose }) {
     const deleteThread = async (threadId) => {
         try {
             const response = await fetch(
-                `https://mindmesh-backend-5z3m.onrender.com/thread/api/v1/${threadId}`,
+                `${API_BASE_URL}/thread/${threadId}`,
                 {
                     method: "DELETE",
                 }
