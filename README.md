@@ -2,7 +2,13 @@
 
 MindMesh is a modern chat application designed to deliver seamless, intelligent communication through AI technology. Whether you're looking for a virtual assistant, creative writing partner, or collaboration tool, MindMesh provides an intelligent platform for dynamic conversations powered by cutting-edge AI.
 
-Deployed Link 🚀 - https://mindmesh-auud.onrender.com
+Deployed Link (Render) 🚀 - https://mindmesh-auud.onrender.com
+
+Deployed Link (AWS EC2) - http://16.179.106.77:5173/
+
+AWS EC2 is faster , cause the backend (container) is deployed within same instance - faster coms with frontend 
+
+Issuse - the backend is deployed separate for render , thus their is delayed , and now it is solved. 
 
 ## Project Structure
 
