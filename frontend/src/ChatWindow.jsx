@@ -3,6 +3,7 @@ import { MyContext } from "./MyContext";
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import {ScaleLoader , HashLoader } from 'react-spinners';
+import { API_BASE_URL } from "./config";
 
 import Chat from "./Chat";
 
@@ -17,7 +18,7 @@ function ChatWindow({ onMenuClick }) {
     setLoading(true);
     setNewChat(false);
     try {
-      let res = await axios.post("https://mindmesh-backend-5z3m.onrender.com/api/v1/chat", {
+      let res = await axios.post(`${API_BASE_URL}/chat`, {
         message: prompt,
         threadId: currThreadId,
       });
